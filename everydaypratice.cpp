@@ -24,6 +24,21 @@ std::string reverse_copy(std::string input)
 	return output;
 }
 
+// 订正：
+// 空数组必须先判断 n==0 再读 a[0]，否则越界
+// 空数组调用用 nullptr，不能传一个 int
+bool max_of(const int* a, int n, int& out)
+{
+	if (n == 0) return false;
+	int best = a[0];
+	for (int i = 1;i < n;i++)
+	{
+		best = (a[i] > best) ? a[i] : best;
+	}
+	out = best;
+	return true;
+}
+
 int main() 
 {
 	std::string input1 = "hello";
@@ -41,4 +56,11 @@ int main()
 	output3 = reverse_copy(input3);
 	std::cout << output3 << "\n";
 
+	int a[] = { 3,-4,7,0 };
+	int b[] = { -1,-8,-2 };
+
+	int out;
+	if(max_of(a, 4, out))std::cout << out << "\n";
+	if (max_of(b, 3, out))std::cout << out << "\n";
+	if (max_of(nullptr, 0, out))std::cout << out << "\n";
 }
