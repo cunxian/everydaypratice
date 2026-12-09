@@ -39,6 +39,31 @@ bool max_of(const int* a, int n, int& out)
 	return true;
 }
 
+class Buffer {
+public:
+	Buffer(int n) : data_(new int[n]), n_(n) {}
+	~Buffer() { delete[] data_;}
+	Buffer(const Buffer&) = delete;
+	Buffer& operator=(const Buffer&) = delete;
+	int size() const { return n_; }
+	void fill(int value);
+	int at(int i) const;
+private:
+	int* data_;
+	int n_;
+};
+
+void Buffer::fill(int value) {
+	for (int i = 0; i < n_; i++)
+	{
+		data_[i] = value;
+	}
+	return;
+}
+int Buffer::at(int i) const {
+	return data_[i];
+}
+
 int main() 
 {
 	std::string input1 = "hello";
@@ -63,4 +88,9 @@ int main()
 	if(max_of(a, 4, out))std::cout << out << "\n";
 	if (max_of(b, 3, out))std::cout << out << "\n";
 	if (max_of(nullptr, 0, out))std::cout << out << "\n";
+
+	Buffer buf(3);
+	buf.fill(22);
+	int num = buf.at(1);
+	std::cout << "buf1: " << num << "\n";
 }
