@@ -64,6 +64,21 @@ int Buffer::at(int i) const {
 	return data_[i];
 }
 
+class Shape {
+public:
+	virtual double area() const = 0;
+	virtual ~Shape() = default;
+};
+
+class Circle : public Shape {
+public:
+	Circle(int r) : r_(r) {}
+	double area() const override { return (r_ * r_ * pi); }
+private:
+	int r_;
+	double pi = 3.1415;
+};
+
 int main() 
 {
 	std::string input1 = "hello";
@@ -93,4 +108,8 @@ int main()
 	buf.fill(22);
 	int num = buf.at(1);
 	std::cout << "buf1: " << num << "\n";
+
+	Circle r(20);
+	Shape& s = r;
+	std::cout << "area " << s.area() << "\n";
 }
