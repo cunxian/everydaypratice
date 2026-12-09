@@ -1,0 +1,31 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Bb]in/
+[Oo]bj/
+
+# Intermediate and binary files
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.iobj
+*.ipdb
+*.idb
+*.tlog
+*.log
+*.recipe
+*.lastbuildstate
+*.VC.db
+*.VC.opendb
+*.vcxproj.FileListAbsolute.txt
