@@ -136,7 +136,7 @@ int main()
 	std::cout << "area " << s.area() << "\n";
 
 	int sum1[] = { 1,2,3 };
-	int sum2[] = { 1,2 };
+	int sum2[] = {-1,4};
 	std::cout << "sum " << sum_of(sum1, 3) << "\n";
 	std::cout << "sum " << sum_of(sum2, 2) << "\n";
 	std::cout << "sum " << sum_of(nullptr, 0) << "\n";
