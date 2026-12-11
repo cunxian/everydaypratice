@@ -140,4 +140,13 @@ int main()
 	std::cout << "sum " << sum_of(sum1, 3) << "\n";
 	std::cout << "sum " << sum_of(sum2, 2) << "\n";
 	std::cout << "sum " << sum_of(nullptr, 0) << "\n";
+
+	{
+		Circle a(1);
+		Circle b(2);
+		Shape* ps[2] = { &a, &b };
+		ps[0] = ps[1];
+		for (int i = 0; i < 2; ++i)
+			std::cout << "area " << ps[i]->area() << "\n";
+	}
 }
