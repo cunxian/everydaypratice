@@ -41,27 +41,35 @@ bool max_of(const int* a, int n, int& out)
 
 class Buffer {
 public:
-	Buffer(int n) : data_(new int[n]), n_(n) {}
-	~Buffer() { delete[] data_;}
+	Buffer(int n) :Data_(new int[n]), n_(n){}
+	~Buffer() {delete[] Data_;}
 	Buffer(const Buffer&) = delete;
-	Buffer& operator=(const Buffer&) = delete;
+	int& operator[](int i);
+	Buffer& operator = (const Buffer&) = delete;
 	int size() const { return n_; }
 	void fill(int value);
-	int at(int i) const;
+	bool at(int i, int& out) const;
 private:
-	int* data_;
+	int* Data_;
 	int n_;
 };
+
+int& Buffer::operator[](int i) {
+	return Data_[i];
+}
 
 void Buffer::fill(int value) {
 	for (int i = 0; i < n_; i++)
 	{
-		data_[i] = value;
+		Data_[i] = value;
 	}
 	return;
 }
-int Buffer::at(int i) const {
-	return data_[i];
+// 更正：声明和定义补上 const
+bool Buffer::at(int i, int& out) const {
+	if (i < 0 || i >= n_) return false;
+	out = Data_[i];
+	return true;
 }
 
 class Shape {
@@ -106,8 +114,10 @@ int main()
 
 	Buffer buf(3);
 	buf.fill(22);
-	int num = buf.at(1);
-	std::cout << "buf1: " << num << "\n";
+	buf[1] = 7;
+	int v = -1;
+	buf.at(1, v);
+	std::cout << v << "\n";
 
 	Circle r(20);
 	Shape& s = r;
