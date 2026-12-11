@@ -87,6 +87,18 @@ private:
 	double pi = 3.1415;
 };
 
+int sum_of(const int* a, int n)
+{
+	int i = 0;
+	int sum = 0;
+	while (i<n)
+	{
+		sum += *(a + i);
+		++i;
+	}
+	return sum;
+}
+
 int main() 
 {
 	std::string input1 = "hello";
@@ -122,4 +134,10 @@ int main()
 	Circle r(20);
 	Shape& s = r;
 	std::cout << "area " << s.area() << "\n";
+
+	int sum1[] = { 1,2,3 };
+	int sum2[] = { 1,2 };
+	std::cout << "sum " << sum_of(sum1, 3) << "\n";
+	std::cout << "sum " << sum_of(sum2, 2) << "\n";
+	std::cout << "sum " << sum_of(nullptr, 0) << "\n";
 }
