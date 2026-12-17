@@ -81,6 +81,8 @@ public:
 class Circle : public Shape {
 public:
 	Circle(int r) : r_(r) {}
+	// 析构打印补了换行
+	~Circle() override { std::cout << "~Circle\n"; }
 	double area() const override { return (r_ * r_ * pi); }
 private:
 	int r_;
@@ -149,4 +151,8 @@ int main()
 		for (int i = 0; i < 2; ++i)
 			std::cout << "area " << ps[i]->area() << "\n";
 	}
+
+	Shape* pc = new Circle(2);
+	std::cout << "area " << pc->area() << "\n";
+	delete pc;
 }
