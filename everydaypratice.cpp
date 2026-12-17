@@ -89,6 +89,18 @@ private:
 	double pi = 3.1415;
 };
 
+// ShapeHolder 不继承 Shape，析构在块结束时执行。
+class ShapeHolder {
+public:
+	explicit ShapeHolder(Shape* p) : p_(p) {}
+	~ShapeHolder() { delete p_; }
+	ShapeHolder(const ShapeHolder&) = delete;
+	ShapeHolder& operator=(const ShapeHolder&) = delete;
+	Shape* get() const { return p_; }
+private:
+	Shape* p_;
+};
+
 int sum_of(const int* a, int n)
 {
 	int i = 0;
@@ -155,4 +167,9 @@ int main()
 	Shape* pc = new Circle(2);
 	std::cout << "area " << pc->area() << "\n";
 	delete pc;
+
+	{
+		ShapeHolder h(new Circle(1));
+		std::cout << "area " << h.get()->area() << "\n";
+	}
 }
