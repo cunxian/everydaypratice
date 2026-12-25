@@ -43,9 +43,9 @@ class Buffer {
 public:
 	Buffer(int n) :Data_(new int[n]), n_(n){}
 	~Buffer() {delete[] Data_;}
-	Buffer(const Buffer&) = delete;
+	Buffer(const Buffer& other);
 	int& operator[](int i);
-	Buffer& operator = (const Buffer&) = delete;
+	Buffer& operator = (const Buffer&) = delete; // 禁止赋值，两个已存在的对象不能 c = a。
 	int size() const { return n_; }
 	void fill(int value);
 	bool at(int i, int& out) const;
@@ -56,6 +56,11 @@ private:
 
 int& Buffer::operator[](int i) {
 	return Data_[i];
+}
+
+// 更正：拷贝构造先按 other.n_ 申请新数组，再逐个复制，循环方向是从 other 抄进自己
+Buffer::Buffer(const Buffer& other) : Data_(new int[other.n_]), n_(other.n_) {
+	for (int i = 0; i < n_; i++) Data_[i] = other.Data_[i];
 }
 
 void Buffer::fill(int value) {
@@ -171,5 +176,15 @@ int main()
 	{
 		ShapeHolder h(new Circle(1));
 		std::cout << "area " << h.get()->area() << "\n";
+	}
+
+	{
+		Buffer a2(2);
+		a2.fill(1);
+		a2[0] = 4;
+		Buffer b2(a2);
+		b2[0] = 9;
+		std::cout << a2[0] << "\n";
+		std::cout << b2[0] << "\n";
 	}
 }
