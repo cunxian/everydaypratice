@@ -45,6 +45,7 @@ public:
 	~Buffer() {delete[] Data_;}
 	Buffer(const Buffer& other);
 	int& operator[](int i);
+	const int& operator[](int i) const { return Data_[i]; }
 	Buffer& operator = (const Buffer&) = delete; // 禁止赋值，两个已存在的对象不能 c = a。
 	int size() const { return n_; }
 	void fill(int value);
@@ -200,4 +201,11 @@ int main()
 	Rectangle rect(3, 4);
 	Shape& s2 = rect;
 	std::cout << "area " << s2.area() << "\n";
+
+	{
+		Buffer buf2(3);
+		buf2.fill(8);
+		const Buffer& cb = buf2;
+		std::cout << cb[0] << "\n";
+	}
 }
