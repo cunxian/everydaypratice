@@ -94,6 +94,15 @@ private:
 	double pi = 3.1415;
 };
 
+class Rectangle : public Shape {
+public:
+	Rectangle(int high, int wide) : high_(high), wide_(wide) {}
+	double area() const override { return (high_ * wide_); }
+private:
+	int high_;
+	int wide_;
+};
+
 // ShapeHolder 不继承 Shape，析构在块结束时执行。
 class ShapeHolder {
 public:
@@ -187,4 +196,8 @@ int main()
 		std::cout << a2[0] << "\n";
 		std::cout << b2[0] << "\n";
 	}
+
+	Rectangle rect(3, 4);
+	Shape& s2 = rect;
+	std::cout << "area " << s2.area() << "\n";
 }
